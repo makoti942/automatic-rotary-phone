@@ -1,488 +1,502 @@
-@use 'components/shared/styles/mixins' as *;
-
 .login-screen {
+    --login-bg: #0b0b0a;
+    --login-panel: #121210;
+    --login-panel-raised: #171714;
+    --login-line: rgba(230, 207, 161, 0.12);
+    --login-gold: #d6ae63;
+    --login-gold-light: #f0d799;
+    --login-text: #f6f2e9;
+    --login-muted: #aaa69b;
+    --login-subtle: #78766f;
+
     position: fixed;
     inset: 0;
     z-index: 100001;
     display: flex;
     flex-direction: column;
-    background: #0a0e1a;
-    font-family: 'Inter', 'Segoe UI', sans-serif;
-    color: #fff;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
     overflow-y: auto;
+    color: var(--login-text);
+    background:
+        radial-gradient(ellipse at 21% 47%, rgba(115, 86, 35, 0.14), transparent 42%),
+        radial-gradient(ellipse at 82% 8%, rgba(210, 165, 80, 0.07), transparent 33%),
+        var(--login-bg);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    opacity: 0;
+    transition: opacity 500ms ease;
 
-    // ── Background image ──────────────────────────────────────────
-    &__bg {
+    &--visible { opacity: 1; }
+
+    &__ambient {
         position: fixed;
         inset: 0;
-        background: url('../../assets/makoti-logo.png') center center / cover no-repeat;
         z-index: 0;
-    }
-
-    &__bg-overlay {
-        position: fixed;
-        inset: 0;
-        background:
-            radial-gradient(ellipse at 50% 40%, transparent 20%, rgba(10,14,26,0.75) 100%),
-            linear-gradient(to bottom, rgba(10,14,26,0.4) 0%, rgba(10,14,26,0.7) 100%);
-        z-index: 1;
-    }
-
-    // ── Particles ────────────────────────────────────────────────────
-    &__particles {
-        position: fixed;
-        inset: 0;
         pointer-events: none;
-        overflow: hidden;
-        z-index: 0;
+        opacity: 0.23;
+        background-image: linear-gradient(rgba(235, 212, 165, 0.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(235, 212, 165, 0.025) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(90deg, #000 0%, transparent 75%);
     }
 
-    &__particle {
-        position: absolute;
-        border-radius: 50%;
-        background: #4f46e5;
-        animation: particleFloat ease-in-out infinite;
-        pointer-events: none;
-    }
+    &__header,
+    &__content,
+    &__footer { position: relative; z-index: 1; }
 
-    // ── Top bar ───────────────────────────────────────────────────────
-    &__top-bar {
-        position: relative;
-        z-index: 2;
+    &__header {
+        width: min(100% - 80px, 1320px);
+        min-height: 82px;
+        margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0.8rem 2rem;
-        border-bottom: 1px solid rgba(255,255,255,0.04);
-        opacity: 0;
-        transition: opacity 0.6s 0.15s ease;
-
-        .login-screen--visible & { opacity: 1; }
+        border-bottom: 1px solid var(--login-line);
     }
 
-    &__top-bar-left {
-        display: flex;
-        align-items: center;
-        gap: 0.7rem;
-    }
-
-    &__mini-logo {
-        width: 32px;
-        height: 32px;
-        border-radius: 50%;
-        object-fit: cover;
-    }
-
-    &__top-brand {
-        font-size: 0.85rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        color: rgba(255,255,255,0.7);
-    }
-
-    &__top-bar-right {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-    }
-
-    &__whatsapp-btn {
+    &__brand {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 1.2rem;
-        border-radius: 2rem;
-        background: rgba(37,211,102,0.1);
-        border: 1px solid rgba(37,211,102,0.2);
-        color: #25d366;
-        font-size: 0.78rem;
-        font-weight: 600;
+        gap: 12px;
+        color: var(--login-text);
         text-decoration: none;
-        transition: all 0.25s ease;
-
-        &:hover {
-            background: rgba(37,211,102,0.2);
-            border-color: rgba(37,211,102,0.4);
-            box-shadow: 0 0 20px rgba(37,211,102,0.15);
-        }
     }
 
-    &__whatsapp-icon {
-        font-size: 1rem;
-    }
-
-    // ── Hero area ────────────────────────────────────────────────────
-    &__hero {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        flex: 1;
-        min-height: 0;
-        opacity: 0;
-        transition: opacity 0.7s 0.3s ease;
-
-        .login-screen--visible & { opacity: 1; }
-    }
-
-    // ── Left column ──────────────────────────────────────────────────
-    &__hero-left {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 1.8rem;
-        padding: 2rem 2.5rem 1.5rem;
-        overflow-y: auto;
-        border-right: 1px solid rgba(255,255,255,0.04);
-    }
-
-    &__brand-block {
-        max-width: 560px;
-    }
-
-    &__main-title {
-        font-size: clamp(1.6rem, 3vw, 2.4rem);
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        margin: 0 0 0.15rem;
-        background: linear-gradient(135deg, #fff 0%, #93c5fd 40%, #a5b4fc 70%, #fff 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        background-size: 200% auto;
-        animation: shimmerText 6s ease-in-out infinite;
-    }
-
-    &__main-sub {
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: #6366f1;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        margin: 0 0 0.6rem;
-    }
-
-    &__main-desc {
-        font-size: 0.88rem;
-        line-height: 1.7;
-        color: rgba(255,255,255,0.45);
-        margin: 0;
-    }
-
-    // ── Stats row ────────────────────────────────────────────────────
-    &__stats-row {
-        display: flex;
-        gap: 0.8rem;
-        flex-wrap: wrap;
-    }
-
-    &__stat-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.2rem;
-        padding: 1rem 1.6rem;
-        border-radius: 1rem;
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,255,255,0.05);
-        min-width: 90px;
-        transition: all 0.3s ease;
-
-        &:hover {
-            background: rgba(79,70,229,0.08);
-            border-color: rgba(79,70,229,0.2);
-            transform: translateY(-2px);
-        }
-    }
-
-    &__stat-value {
-        font-size: 1.3rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, #6366f1, #06b6d4);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    &__stat-label {
-        font-size: 0.68rem;
-        font-weight: 500;
-        color: rgba(255,255,255,0.35);
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-    }
-
-    // ── Features grid ────────────────────────────────────────────────
-    &__features-grid {
+    &__brand-mark {
+        width: 38px;
+        height: 38px;
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 0.8rem;
+        place-items: center;
+        border: 1px solid rgba(214, 174, 99, 0.55);
+        border-radius: 11px;
+        color: var(--login-gold-light);
+        background: linear-gradient(145deg, rgba(214, 174, 99, 0.18), rgba(214, 174, 99, 0.035));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 5px 20px rgba(0, 0, 0, 0.25);
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1;
     }
 
-    &__feature-card {
-        display: flex;
-        gap: 0.8rem;
-        padding: 1rem 1.2rem;
-        border-radius: 0.85rem;
-        background: rgba(255,255,255,0.02);
-        border: 1px solid rgba(255,255,255,0.04);
-        transition: all 0.3s ease;
+    &__brand-name {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        white-space: nowrap;
 
-        &:hover {
-            background: rgba(255,255,255,0.04);
-            border-color: rgba(79,70,229,0.15);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        strong { color: var(--login-gold-light); font-weight: 600; }
+    }
+
+    &__support-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #c4c0b5;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 180ms ease;
+
+        &:hover { color: var(--login-gold-light); }
+        &:focus-visible { outline: 2px solid var(--login-gold-light); outline-offset: 5px; border-radius: 2px; }
+    }
+
+    &__support-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #80b69a;
+        box-shadow: 0 0 0 4px rgba(128, 182, 154, 0.1);
+    }
+
+    &__content {
+        width: min(100% - 80px, 1200px);
+        flex: 1;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(350px, 420px);
+        align-items: center;
+        gap: clamp(48px, 8vw, 120px);
+        padding: 42px 0 50px;
+    }
+
+    &__story {
+        max-width: 660px;
+        padding: 16px 0;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 600ms 100ms ease, transform 600ms 100ms ease;
+
+        .login-screen--visible & { opacity: 1; transform: translateY(0); }
+    }
+
+    &__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 24px;
+        color: var(--login-gold-light);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+
+        > span {
+            width: 24px;
+            height: 1px;
+            background: var(--login-gold);
         }
     }
 
-    &__feature-icon {
-        font-size: 1.4rem;
-        flex-shrink: 0;
-        margin-top: 0.1rem;
-    }
-
-    &__feature-title {
-        font-size: 0.82rem;
-        font-weight: 700;
-        margin: 0 0 0.2rem;
-        color: rgba(255,255,255,0.85);
-    }
-
-    &__feature-desc {
-        font-size: 0.74rem;
-        line-height: 1.5;
-        color: rgba(255,255,255,0.35);
+    &__headline {
         margin: 0;
+        color: var(--login-text);
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: clamp(44px, 5.2vw, 72px);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        line-height: 1.07;
+
+        em { color: var(--login-gold-light); font-weight: 400; }
     }
 
-    // ── Right column ─────────────────────────────────────────────────
-    &__hero-right {
-        width: 380px;
-        flex-shrink: 0;
+    &__intro {
+        max-width: 510px;
+        margin: 22px 0 0;
+        color: #aaa69b;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.85;
+    }
+
+    &__workflow {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        margin-top: 38px;
+    }
+
+    &__workflow-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+
+        h2 {
+            margin: 1px 0 5px;
+            color: #e9e5dc;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        p {
+            margin: 0;
+            color: var(--login-subtle);
+            font-size: 11px;
+            line-height: 1.65;
+        }
+    }
+
+    &__workflow-number {
+        flex: 0 0 auto;
+        padding-top: 2px;
+        color: var(--login-gold);
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+    }
+
+    &__market-card {
+        max-width: 620px;
+        margin-top: 34px;
+        padding: 17px 18px 13px;
+        overflow: hidden;
+        border: 1px solid rgba(230, 207, 161, 0.11);
+        border-radius: 12px;
+        background: linear-gradient(115deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+        box-shadow: 0 15px 45px rgba(0, 0, 0, 0.16);
+    }
+
+    &__market-card-top,
+    &__market-card-bottom {
         display: flex;
         align-items: center;
-        justify-content: center;
-        padding: 2rem;
+        justify-content: space-between;
+    }
+
+    &__market-card-top {
+        color: #9c978a;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+    }
+
+    &__live-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #bcb7aa;
+        font-size: 8px;
+        letter-spacing: 0.1em;
+
+        i { width: 5px; height: 5px; border-radius: 50%; background: var(--login-gold); }
+    }
+
+    &__chart-wrap { height: 74px; margin: 12px 0 8px; }
+    &__chart { display: block; width: 100%; height: 100%; overflow: visible; }
+    &__chart-area { fill: url(#makoti-chart-fill); }
+    &__chart-line { fill: none; stroke: var(--login-gold); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+
+    &__market-card-bottom {
+        justify-content: flex-start;
+        gap: 20px;
+        padding-top: 11px;
+        border-top: 1px solid rgba(230, 207, 161, 0.08);
+        color: #827e73;
+        font-size: 9px;
+    }
+
+    &__auth-panel {
+        width: 100%;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 600ms 200ms ease, transform 600ms 200ms ease;
+
+        .login-screen--visible & { opacity: 1; transform: translateY(0); }
     }
 
     &__auth-card {
         width: 100%;
-        max-width: 340px;
-        display: flex;
-        flex-direction: column;
+        padding: 38px 36px 28px;
+        border: 1px solid rgba(230, 207, 161, 0.17);
+        border-radius: 18px;
+        background: linear-gradient(145deg, rgba(24, 24, 21, 0.96), rgba(16, 16, 14, 0.98));
+        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    }
+
+    &__secure-label {
+        display: inline-flex;
         align-items: center;
-        padding: 2.2rem 2rem;
-        border-radius: 1.2rem;
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,255,255,0.06);
-        transition: all 0.4s ease;
+        gap: 7px;
+        color: var(--login-gold-light);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
 
-        &:hover {
-            border-color: rgba(79,70,229,0.15);
-            box-shadow: 0 12px 48px rgba(0,0,0,0.3);
+        span {
+            width: 16px;
+            height: 16px;
+            display: inline-grid;
+            place-items: center;
+            border: 1px solid rgba(214, 174, 99, 0.45);
+            border-radius: 50%;
+            font-size: 9px;
+            line-height: 1;
         }
-    }
-
-    &__auth-header {
-        text-align: center;
-        margin-bottom: 1.8rem;
-    }
-
-    &__auth-logo {
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        object-fit: cover;
-        margin-bottom: 0.8rem;
-        box-shadow: 0 0 0 2px rgba(99,102,241,0.2);
     }
 
     &__auth-title {
-        font-size: 1.2rem;
-        font-weight: 700;
-        margin: 0 0 0.3rem;
+        margin: 20px 0 8px;
+        color: var(--login-text);
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 32px;
+        font-weight: 400;
+        letter-spacing: -0.025em;
     }
 
-    &__auth-sub {
-        font-size: 0.82rem;
-        color: rgba(255,255,255,0.35);
+    &__auth-copy {
         margin: 0;
+        color: var(--login-muted);
+        font-size: 12px;
+        line-height: 1.75;
     }
 
-    // ── Buttons ──────────────────────────────────────────────────────
     &__btn {
+        width: 100%;
+        min-height: 50px;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.5rem;
-        width: 100%;
-        padding: 0.9rem 1.5rem;
-        border-radius: 0.85rem;
-        font-size: 0.9rem;
-        font-weight: 700;
+        gap: 10px;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 650;
         cursor: pointer;
-        border: none;
-        outline: none;
-        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
 
-        &:active:not(:disabled) { transform: scale(0.96); }
-        &:disabled { cursor: not-allowed; opacity: 0.5; }
+        &:focus-visible { outline: 2px solid var(--login-gold-light); outline-offset: 3px; }
+        &:active:not(:disabled) { transform: translateY(1px); }
+        &:disabled { cursor: progress; opacity: 0.65; }
     }
 
     &__btn--login {
-        background: linear-gradient(135deg, #4f46e5, #6366f1);
-        color: #fff;
-        box-shadow: 0 4px 24px rgba(79,70,229,0.3);
+        justify-content: space-between;
+        margin-top: 28px;
+        padding: 0 17px;
+        border: 1px solid #e2be78;
+        color: #17130b;
+        background: linear-gradient(110deg, #cda65c, #efd391 52%, #d4ae68);
+        box-shadow: 0 8px 24px rgba(191, 147, 64, 0.16);
 
         &:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 36px rgba(79,70,229,0.45);
+            transform: translateY(-1px);
+            background: linear-gradient(110deg, #dbb96f, #f6dfa4 52%, #e4c47e);
+            box-shadow: 0 12px 30px rgba(191, 147, 64, 0.22);
         }
     }
 
-    &__btn--loading {
-        animation: loadingPulse 1.6s ease-in-out infinite;
-        pointer-events: none;
-    }
+    &__btn-arrow { font-size: 18px; font-weight: 400; line-height: 1; }
 
     &__btn--create {
-        background: rgba(255,255,255,0.04);
-        color: rgba(255,255,255,0.65);
-        border: 1.5px solid rgba(255,255,255,0.08);
+        margin-top: 1px;
+        border: 1px solid rgba(230, 207, 161, 0.24);
+        color: #e7e1d3;
+        background: rgba(255, 255, 255, 0.025);
 
         &:hover:not(:disabled) {
-            background: rgba(255,255,255,0.07);
-            border-color: rgba(255,255,255,0.18);
-            color: rgba(255,255,255,0.85);
-            transform: translateY(-2px);
+            border-color: rgba(230, 207, 161, 0.5);
+            background: rgba(214, 174, 99, 0.08);
         }
     }
 
     &__divider {
         display: flex;
         align-items: center;
-        width: 100%;
-        margin: 1rem 0;
+        gap: 12px;
+        margin: 22px 0 16px;
 
-        &::before, &::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-        }
+        &::before,
+        &::after { content: ''; height: 1px; flex: 1; background: rgba(230, 207, 161, 0.12); }
 
-        span {
-            padding: 0 0.8rem;
-            font-size: 0.7rem;
-            color: rgba(255,255,255,0.25);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
+        span { color: #79766e; font-size: 8px; font-weight: 600; letter-spacing: 0.13em; white-space: nowrap; }
     }
 
-    &__error {
-        color: #fca5a5;
-        font-size: 0.78rem;
-        margin: 0.3rem 0;
+    &__redirect-note {
+        margin: 14px 0 0;
+        color: #77746b;
+        font-size: 10px;
+        line-height: 1.6;
         text-align: center;
     }
 
-    // ── WhatsApp link inside auth card ───────────────────────────────
-    &__whatsapp-link {
+    &__trust-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 23px;
+        padding: 13px 12px;
+        border: 1px solid rgba(230, 207, 161, 0.08);
+        border-radius: 8px;
+        color: #aaa69b;
+        background: rgba(255, 255, 255, 0.018);
+        font-size: 10px;
+        line-height: 1.55;
+    }
+
+    &__trust-icon {
+        flex: 0 0 auto;
+        color: var(--login-gold);
+        font-size: 15px;
+        line-height: 1;
+    }
+
+    &__error {
+        margin: 11px 0 -10px;
+        color: #ffb7a9;
+        font-size: 11px;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    &__risk-note {
+        margin: 13px 8px 0;
+        color: #77746b;
+        font-size: 9px;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    &__footer {
+        width: min(100% - 80px, 1320px);
+        min-height: 54px;
+        margin: 0 auto;
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 0.4rem;
-        margin-top: 1.2rem;
-        font-size: 0.72rem;
-        color: rgba(37,211,102,0.5);
+        gap: 10px;
+        border-top: 1px solid var(--login-line);
+        color: #77746b;
+        font-size: 10px;
+    }
+
+    &__footer-separator { color: var(--login-gold); }
+    &__footer-link {
+        color: #9c978a;
         text-decoration: none;
-        transition: color 0.25s ease;
 
-        &:hover {
-            color: #25d366;
-        }
+        &:hover { color: var(--login-gold-light); }
+        &:focus-visible { outline: 2px solid var(--login-gold-light); outline-offset: 3px; border-radius: 2px; }
     }
-
-    // ── Bottom bar ───────────────────────────────────────────────────
-    &__bottom-bar {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 2rem;
-        padding: 0.7rem 2rem;
-        border-top: 1px solid rgba(255,255,255,0.04);
-        font-size: 0.68rem;
-        color: rgba(255,255,255,0.2);
-        flex-wrap: wrap;
-        opacity: 0;
-        transition: opacity 0.6s 0.5s ease;
-
-        .login-screen--visible & { opacity: 1; }
-    }
+    &__footer-right { margin-left: auto; color: #9c978a; }
 }
 
-// ── Keyframes ────────────────────────────────────────────────────────
-@keyframes particleFloat {
-    0%, 100% { transform: translateY(0) scale(1); opacity: 0; }
-    25% { opacity: 1; }
-    50% { transform: translateY(-30vh) scale(1.5); opacity: 0.6; }
-    75% { opacity: 0.3; }
-}
-
-@keyframes shimmerText {
-    0%, 100% { background-position: 0% center; }
-    50% { background-position: 100% center; }
-}
-
-@keyframes loadingPulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
-}
-
-// ── Responsive ──────────────────────────────────────────────────────
-@include mobile-or-tablet-screen {
+@media (max-width: 980px) {
     .login-screen {
-        &__hero {
-            flex-direction: column;
-        }
-
-        &__hero-left {
-            padding: 1.5rem 1.2rem 1rem;
-            border-right: none;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-        }
-
-        &__hero-right {
-            width: 100%;
-            padding: 1.5rem 1.2rem;
-        }
-
-        &__auth-card {
-            max-width: 100%;
-        }
-
-        &__features-grid {
-            grid-template-columns: 1fr;
-        }
-
-        &__top-bar {
-            padding: 0.6rem 1rem;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        &__bottom-bar {
-            gap: 0.8rem;
-            padding: 0.6rem 1rem;
-            font-size: 0.62rem;
-        }
-
-        &__whatsapp-btn {
-            font-size: 0.7rem;
-            padding: 0.4rem 0.8rem;
-        }
+        &__header,
+        &__footer { width: calc(100% - 48px); }
+        &__content { width: calc(100% - 48px); grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: 36px; }
+        &__workflow { gap: 14px; }
+        &__workflow-item { gap: 8px; }
+        &__workflow-item p { font-size: 10px; }
+        &__auth-card { padding: 32px 28px 24px; }
     }
+}
+
+@media (max-width: 740px) {
+    .login-screen {
+        &__header { min-height: 72px; }
+        &__content { grid-template-columns: 1fr; gap: 28px; padding: 42px 0 36px; }
+        &__story { max-width: none; }
+        &__headline { font-size: clamp(42px, 9vw, 62px); }
+        &__intro { max-width: 560px; }
+        &__workflow { max-width: 650px; }
+        &__market-card { max-width: 650px; }
+        &__auth-panel { max-width: 480px; margin: 0 auto; }
+        &__auth-card { padding: 32px; }
+    }
+}
+
+@media (max-width: 520px) {
+    .login-screen {
+        &__header,
+        &__footer,
+        &__content { width: calc(100% - 36px); }
+        &__brand-mark { width: 34px; height: 34px; font-size: 20px; }
+        &__brand-name { font-size: 10px; letter-spacing: 0.14em; }
+        &__support-link { gap: 7px; font-size: 10px; }
+        &__support-dot { width: 6px; height: 6px; }
+        &__content { padding: 34px 0 28px; gap: 26px; }
+        &__eyebrow { margin-bottom: 18px; font-size: 8px; }
+        &__headline { font-size: clamp(38px, 10vw, 50px); }
+        &__intro { margin-top: 17px; font-size: 12px; line-height: 1.75; }
+        &__workflow { grid-template-columns: 1fr; gap: 15px; margin-top: 25px; }
+        &__workflow-item { gap: 11px; }
+        &__workflow-item p { max-width: 290px; font-size: 11px; }
+        &__market-card { margin-top: 25px; padding: 14px 13px 11px; }
+        &__chart-wrap { height: 56px; }
+        &__market-card-bottom { gap: 12px; font-size: 8px; }
+        &__auth-card { padding: 27px 22px 21px; border-radius: 15px; }
+        &__auth-title { margin-top: 16px; font-size: 29px; }
+        &__footer { min-height: 54px; flex-wrap: wrap; gap: 7px; padding: 11px 0; font-size: 9px; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-screen,
+    .login-screen__story,
+    .login-screen__auth-panel,
+    .login-screen__btn,
+    .login-screen__support-link { transition-duration: 0.01ms !important; }
 }

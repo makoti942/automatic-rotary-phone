@@ -20,16 +20,35 @@
         <link rel="icon" type="image/jpeg" href="<%= assetPrefix %>/makoti-logo.jpg" />
         <link rel="shortcut icon" type="image/jpeg" href="<%= assetPrefix %>/makoti-logo.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-        <meta name="title" content="Automate Your Trades | Deriv Bot" />
-        <meta
-            name="description"
-            content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
-        />
-        <meta property="og:title" content="Deriv Bot" />
-        <meta
-            property="og:description"
-            content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
-        />
+        <meta name="title" content="Makoti Traders | Visual Trading Tools for Deriv" />
+        <meta name="description" content="Build visual trading strategies, explore them with virtual trades, and review activity in the Makoti Traders workspace for Deriv." />
+        <link rel="canonical" href="https://makotitraders.vercel.app/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Makoti Traders" />
+        <meta property="og:title" content="Makoti Traders | Visual Trading Tools for Deriv" />
+        <meta property="og:description" content="Build visual trading strategies, explore them with virtual trades, and review activity in the Makoti Traders workspace for Deriv." />
+        <meta property="og:url" content="https://makotitraders.vercel.app/" />
+        <meta property="og:image" content="https://makotitraders.vercel.app/makoti-logo.jpg" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Makoti Traders | Visual Trading Tools for Deriv" />
+        <meta name="twitter:description" content="Build visual trading strategies, explore them with virtual trades, and review activity in the Makoti Traders workspace for Deriv." />
+        <meta name="twitter:image" content="https://makotitraders.vercel.app/makoti-logo.jpg" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "@id": "https://makotitraders.vercel.app/#organization",
+                "name": "Makoti Traders",
+                "url": "https://makotitraders.vercel.app/",
+                "description": "A visual trading-bot workspace for building strategies, practicing virtually, and reviewing activity with the Deriv WebSocket API.",
+                "sameAs": ["https://whatsapp.com/channel/0029VbBmfLc3LdQbqcezuz0d"],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": "+254799476880",
+                    "contactType": "customer support"
+                }
+            }
+        </script>
         <!-- PWA -->
         <link rel="manifest" href="<%= assetPrefix %>/manifest.webmanifest" />
         <meta name="theme-color" content="#3B82F6" />
@@ -40,7 +59,7 @@
         <meta name="apple-mobile-web-app-title" content="Makoti Traders" />
         <link rel="apple-touch-icon" href="<%= assetPrefix %>/pwa/apple-touch-icon.png" />
         <!-- End PWA -->
-        <title>Automate Your Trades | Deriv Bot</title>
+        <title>Makoti Traders | Visual Trading Tools for Deriv</title>
         <style>
             :root {
                 font-size: 62.5%;
@@ -59,6 +78,14 @@
             ></iframe
         ></noscript>
         <!-- End Google Tag Manager (noscript) -->
+
+        <noscript>
+            <main style="max-width: 760px; margin: 4rem auto; padding: 0 1.5rem; color: #24211a; font: 16px/1.7 system-ui, sans-serif;">
+                <h1>Makoti Traders</h1>
+                <p>Makoti Traders is a visual trading-bot workspace for Deriv. Build strategy logic, explore ideas with virtual trades, and review activity. Trading involves risk; the software does not promise results.</p>
+                <p><a href="/about/">About Makoti Traders</a> · <a href="/privacy/">Privacy information</a></p>
+            </main>
+        </noscript>
 
         <div id="modal_root" class="modal-root"></div>
         <div id="popup_root" class="popup-root"></div>

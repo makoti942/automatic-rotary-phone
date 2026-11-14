@@ -1,11 +1,11 @@
 {
-    "brand_name": "YourBrand",
-    "brand_domain": "yourbrand.com",
+    "brand_name": "Makoti Traders",
+    "brand_domain": "makotitraders.vercel.app",
     "brand_hostname": {
         "staging": "staging.yourbrand.com/dashboard",
-        "production": "yourbrand.com/dashboard"
+        "production": "makotitraders.vercel.app/dashboard"
     },
-    "domain_name": "YourBrand.com",
+    "domain_name": "MakotiTraders.vercel.app",
     "colors": {
         "primary": "#3B82F6",
         "secondary": "#64748b",
@@ -86,7 +86,7 @@
         },
         "hostname": {
             "production": {
-                "com": "bot.yourbrand.com"
+                "com": "makotitraders.vercel.app"
             },
             "staging": {
                 "com": "staging-bot.yourbrand.com"

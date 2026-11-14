@@ -18,6 +18,30 @@
   },
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/about/owner",
+      "destination": "/about/owner/index.html"
+    },
+    {
+      "source": "/about/owner/",
+      "destination": "/about/owner/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy/index.html"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },

@@ -2,21 +2,10 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { generateOAuthURL } from '@/components/shared';
 import './LoginScreen.scss';
 
-const PARTICLES = 50;
 const FEATURES = [
-    { icon: '⚡', title: 'Automated Trading', desc: 'Deploy custom strategies across 10+ volatility markets simultaneously with sniper-precision entry.' },
-    { icon: '🎯', title: 'Sniper Engine', desc: 'Tick-level micro-structure analysis with multi-indicator scoring for high-probability entries.' },
-    { icon: '🛡️', title: 'Virtual Hook', desc: 'Backtest strategies risk-free with virtual trades. Switch to real only after proven profitability.' },
-    { icon: '🤖', title: 'Smart Martingale', desc: 'Advanced position sizing with configurable thresholds, capped exposure, and streak management.' },
-    { icon: '🔬', title: 'Market Killer', desc: 'High-frequency Rise/Fall and Over/Under auto-trader with adaptive entry logic.' },
-    { icon: '📊', title: 'Live Analytics', desc: 'Real-time P&L tracking, transaction journal, and per-market performance breakdowns.' },
-];
-
-const WHITELABEL_STATS = [
-    { value: '10+', label: 'Indices' },
-    { value: '24/7', label: 'Markets' },
-    { value: '2-tick', label: 'Entry' },
-    { value: '0-Risk', label: 'Virtual' },
+    { number: '01', title: 'Build a strategy', description: 'Shape your trading rules with a visual, no-code workflow.' },
+    { number: '02', title: 'Test virtually', description: 'Explore ideas in a virtual environment before going live.' },
+    { number: '03', title: 'Review clearly', description: 'Follow activity and performance from one focused workspace.' },
 ];
 
 const safeParse = (raw: string | null): unknown => {
@@ -34,8 +23,7 @@ const isUserLoggedIn = () => {
     if (accountsList && typeof accountsList === 'object' && Object.keys(accountsList as Record<string, unknown>).length > 0) {
         return true;
     }
-    // Treat a valid OAuth token as logged-in so the screen hides as soon as the
-    // token exchange completes, even if the async accounts fetch is still running.
+    // Treat a valid OAuth token as logged-in while the async accounts fetch completes.
     const authInfo = safeParse(localStorage.getItem('auth_info'));
     if (authInfo && typeof authInfo === 'object') {
         const info = authInfo as { access_token?: string; expires_at?: number };
@@ -65,11 +53,7 @@ const StandaloneLoginScreen: React.FC = () => {
     }, [show]);
 
     useEffect(() => {
-        const check = () => {
-            // Re-evaluate on every poll: hide when logged in, and show again
-            // after logout or when the OAuth callback is not in progress.
-            setShow(!isUserLoggedIn() && !isOAuthCallbackInProgress());
-        };
+        const check = () => setShow(!isUserLoggedIn() && !isOAuthCallbackInProgress());
         const interval = setInterval(check, 800);
         window.addEventListener('storage', check);
         return () => {
@@ -86,16 +70,15 @@ const StandaloneLoginScreen: React.FC = () => {
         try {
             const url = await generateOAuthURL();
             if (url) {
-                // Replace so the OAuth URL doesn't linger in history
                 window.location.replace(url);
             } else {
                 setIsNewLoginLoading(false);
-                setNewLoginError('Login failed to start. Please try again.');
+                setNewLoginError('We couldn’t start sign-in. Please try again.');
             }
         } catch (error) {
             console.error('[Login]', error);
             setIsNewLoginLoading(false);
-            setNewLoginError('Login failed to start. Please try again.');
+            setNewLoginError('We couldn’t start sign-in. Please try again.');
         }
     }, [isNewLoginLoading]);
 
@@ -110,128 +93,129 @@ const StandaloneLoginScreen: React.FC = () => {
                 window.location.replace(url);
             } else {
                 setIsNewSignupLoading(false);
-                setNewLoginError('Sign up failed to start. Please try again.');
+                setNewLoginError('We couldn’t start account creation. Please try again.');
             }
         } catch (error) {
             console.error('[Signup]', error);
             setIsNewSignupLoading(false);
-            setNewLoginError('Sign up failed to start. Please try again.');
+            setNewLoginError('We couldn’t start account creation. Please try again.');
         }
     }, [isNewSignupLoading]);
 
     if (!show) return null;
 
     return (
-        <div className={`login-screen${visible ? ' login-screen--visible' : ''}`}>
-            <div className='login-screen__bg' />
-            <div className='login-screen__bg-overlay' />
-            <div className='login-screen__particles'>
-                {[...Array(PARTICLES)].map((_, i) => (
-                    <div key={i} className='login-screen__particle' style={{
-                        left: `${(i * 3.7 + 1) % 100}%`,
-                        top: `${(i * 5.1 + 3) % 100}%`,
-                        width: `${1.5 + (i % 3) * 1.5}px`,
-                        height: `${1.5 + (i % 3) * 1.5}px`,
-                        animationDelay: `${i * 0.3}s`,
-                        animationDuration: `${4 + (i % 5) * 3}s`,
-                        opacity: 0.15 + (i % 4) * 0.05,
-                    }} />
-                ))}
-            </div>
+        <main className={`login-screen${visible ? ' login-screen--visible' : ''}`}>
+            <div className='login-screen__ambient' aria-hidden='true' />
+            <header className='login-screen__header'>
+                <a className='login-screen__brand' href='/' aria-label='Makoti Traders home'>
+                    <span className='login-screen__brand-mark' aria-hidden='true'>M</span>
+                    <span className='login-screen__brand-name'>MAKOTI <strong>TRADERS</strong></span>
+                </a>
+                <a
+                    className='login-screen__support-link'
+                    href='https://whatsapp.com/channel/0029VbBmfLc3LdQbqcezuz0d'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                >
+                    <span className='login-screen__support-dot' aria-hidden='true' />
+                    Community &amp; support <span aria-hidden='true'>↗</span>
+                </a>
+            </header>
 
-            <div className='login-screen__top-bar'>
-                <div className='login-screen__top-bar-left'>
-                    <img src='/makoti-logo.jpg' alt='Makoti Traders' className='login-screen__mini-logo' />
-                    <span className='login-screen__top-brand'>MAKOTI TRADERS</span>
-                </div>
-                <div className='login-screen__top-bar-right'>
-                    <a href='https://whatsapp.com/channel/0029VbBmfLc3LdQbqcezuz0d'
-                       target='_blank' rel='noopener noreferrer'
-                       className='login-screen__whatsapp-btn'>
-                        <span className='login-screen__whatsapp-icon'>💬</span>
-                        Join WhatsApp Channel
-                    </a>
-                </div>
-            </div>
+            <section className='login-screen__content' aria-label='Sign in to Makoti Traders'>
+                <div className='login-screen__story'>
+                    <div className='login-screen__eyebrow'><span /> A purposeful trading workspace</div>
+                    <h1 className='login-screen__headline'>Trade with clarity.<br /><em>Build with control.</em></h1>
+                    <p className='login-screen__intro'>
+                        Bring your Deriv trading workflow into focus. Create strategies, explore them virtually,
+                        and keep your activity in one thoughtfully designed workspace.
+                    </p>
 
-            <div className='login-screen__hero'>
-                <div className='login-screen__hero-left'>
-                    <div className='login-screen__brand-block'>
-                        <h1 className='login-screen__main-title'>MAKOTI TRADERS</h1>
-                        <p className='login-screen__main-sub'>Multi-Market Sniper Engine</p>
-                        <p className='login-screen__main-desc'>
-                            Professional-grade automated trading platform powered by Deriv.
-                            Deploy, backtest, and execute strategies across 10 Volatility Indices
-                            with tick-level precision.
-                        </p>
-                    </div>
-
-                    <div className='login-screen__stats-row'>
-                        {WHITELABEL_STATS.map((s, i) => (
-                            <div key={i} className='login-screen__stat-card'>
-                                <span className='login-screen__stat-value'>{s.value}</span>
-                                <span className='login-screen__stat-label'>{s.label}</span>
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className='login-screen__features-grid'>
-                        {FEATURES.map((f, i) => (
-                            <div key={i} className='login-screen__feature-card'>
-                                <span className='login-screen__feature-icon'>{f.icon}</span>
+                    <div className='login-screen__workflow' aria-label='A simple workflow'>
+                        {FEATURES.map(feature => (
+                            <div className='login-screen__workflow-item' key={feature.number}>
+                                <span className='login-screen__workflow-number'>{feature.number}</span>
                                 <div>
-                                    <h3 className='login-screen__feature-title'>{f.title}</h3>
-                                    <p className='login-screen__feature-desc'>{f.desc}</p>
+                                    <h2>{feature.title}</h2>
+                                    <p>{feature.description}</p>
                                 </div>
                             </div>
                         ))}
                     </div>
-                </div>
 
-                <div className='login-screen__hero-right'>
-                    <div className='login-screen__auth-card'>
-                        <div className='login-screen__auth-header'>
-                            <img src='/makoti-logo.jpg' alt='' className='login-screen__auth-logo' />
-                            <h2 className='login-screen__auth-title'>Welcome Back</h2>
-                            <p className='login-screen__auth-sub'>Sign in to start trading</p>
+                    <div className='login-screen__market-card' aria-hidden='true'>
+                        <div className='login-screen__market-card-top'>
+                            <span>YOUR WORKFLOW, IN VIEW</span>
+                            <span className='login-screen__live-label'><i /> BUILT FOR FOCUS</span>
                         </div>
-
-                        <button
-                            className={`login-screen__btn login-screen__btn--login${isNewLoginLoading ? ' login-screen__btn--loading' : ''}`}
-                            onClick={handleNewAccountsLogin}
-                            disabled={isNewLoginLoading}
-                        >
-                            <span className='login-screen__btn-text'>{isNewLoginLoading ? 'Connecting...' : 'Login with Deriv'}</span>
-                        </button>
-
-                        {newLoginError && <p className='login-screen__error'>{newLoginError}</p>}
-
-                        <div className='login-screen__divider'><span>New here?</span></div>
-
-                        <button
-                            className={`login-screen__btn login-screen__btn--create${isNewSignupLoading ? ' login-screen__btn--loading' : ''}`}
-                            onClick={handleNewAccountsSignup}
-                            disabled={isNewSignupLoading}
-                        >
-                            <span className='login-screen__btn-text'>{isNewSignupLoading ? 'Redirecting...' : 'Create Free Account'}</span>
-                        </button>
-
-                        <a href='https://whatsapp.com/channel/0029VbBmfLc3LdQbqcezuz0d'
-                           target='_blank' rel='noopener noreferrer'
-                           className='login-screen__whatsapp-link'>
-                            💬 Join our WhatsApp Channel for updates & support
-                        </a>
+                        <div className='login-screen__chart-wrap'>
+                            <svg className='login-screen__chart' viewBox='0 0 560 106' preserveAspectRatio='none' focusable='false'>
+                                <defs>
+                                    <linearGradient id='makoti-chart-fill' x1='0' x2='0' y1='0' y2='1'>
+                                        <stop offset='0%' stopColor='#d6ae63' stopOpacity='.23' />
+                                        <stop offset='100%' stopColor='#d6ae63' stopOpacity='0' />
+                                    </linearGradient>
+                                </defs>
+                                <path className='login-screen__chart-area' d='M0 83 C24 81 25 68 48 72 S79 85 102 62 S134 55 153 65 S181 54 202 59 S231 71 252 47 S285 58 307 42 S337 49 357 32 S390 45 411 35 S442 49 462 23 S495 36 514 15 S541 24 560 8 V106 H0Z' />
+                                <path className='login-screen__chart-line' d='M0 83 C24 81 25 68 48 72 S79 85 102 62 S134 55 153 65 S181 54 202 59 S231 71 252 47 S285 58 307 42 S337 49 357 32 S390 45 411 35 S442 49 462 23 S495 36 514 15 S541 24 560 8' />
+                            </svg>
+                        </div>
+                        <div className='login-screen__market-card-bottom'>
+                            <span>Strategy tools</span><span>Virtual practice</span><span>Clear reporting</span>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div className='login-screen__bottom-bar'>
-                <span>© 2026 Makoti Developers</span>
-                <span>Contact: +254 799 476 880</span>
-                <span>Version 2.0.0</span>
-                <span>Powered by Deriv</span>
-            </div>
-        </div>
+                <aside className='login-screen__auth-panel'>
+                    <div className='login-screen__auth-card'>
+                        <div className='login-screen__secure-label'><span aria-hidden='true'>✓</span> SECURE SIGN-IN</div>
+                        <h2 className='login-screen__auth-title'>Welcome back</h2>
+                        <p className='login-screen__auth-copy'>Sign in with your Deriv account to continue to Makoti Traders.</p>
+
+                        <button
+                            className='login-screen__btn login-screen__btn--login'
+                            onClick={handleNewAccountsLogin}
+                            disabled={isNewLoginLoading || isNewSignupLoading}
+                            type='button'
+                        >
+                            <span>{isNewLoginLoading ? 'Connecting to Deriv…' : 'Continue with Deriv'}</span>
+                            {!isNewLoginLoading && <span className='login-screen__btn-arrow' aria-hidden='true'>→</span>}
+                        </button>
+
+                        {newLoginError && <p className='login-screen__error' role='alert'>{newLoginError}</p>}
+
+                        <div className='login-screen__divider'><span>NEW TO DERIV?</span></div>
+
+                        <button
+                            className='login-screen__btn login-screen__btn--create'
+                            onClick={handleNewAccountsSignup}
+                            disabled={isNewSignupLoading || isNewLoginLoading}
+                            type='button'
+                        >
+                            {isNewSignupLoading ? 'Opening secure registration…' : 'Create a Deriv account'}
+                        </button>
+
+                        <p className='login-screen__redirect-note'>You’ll be redirected to Deriv to authenticate securely.</p>
+
+                        <div className='login-screen__trust-note'>
+                            <span className='login-screen__trust-icon' aria-hidden='true'>⌑</span>
+                            <span>Your Deriv credentials are entered on Deriv—not on this site.</span>
+                        </div>
+                    </div>
+                    <p className='login-screen__risk-note'>Trading involves risk. Consider your objectives and experience before trading.</p>
+                </aside>
+            </section>
+
+            <footer className='login-screen__footer'>
+                <span>© {new Date().getFullYear()} Makoti Traders</span>
+                <span className='login-screen__footer-separator' aria-hidden='true'>·</span>
+                <span>Trading tools for Deriv</span>
+                <a className='login-screen__footer-link' href='/about/'>About</a>
+                <a className='login-screen__footer-link' href='/privacy/'>Privacy</a>
+                <span className='login-screen__footer-right'>Powered by Deriv</span>
+            </footer>
+        </main>
     );
 };
 

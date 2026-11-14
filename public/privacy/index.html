@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Information | Makoti Traders</title>
+  <meta name="description" content="Privacy information for Makoti Traders, including Deriv sign-in, browser storage, analytics tags, and LiveChat data flows visible in the current application.">
+  <link rel="canonical" href="https://makotitraders.vercel.app/privacy/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Makoti Traders"><meta property="og:title" content="Privacy Information | Makoti Traders"><meta property="og:description" content="What the current Makoti Traders application stores and shares, based on its observable implementation."><meta property="og:url" content="https://makotitraders.vercel.app/privacy/"><meta property="og:image" content="https://makotitraders.vercel.app/makoti-logo.jpg">
+  <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Privacy Information | Makoti Traders"><meta name="twitter:description" content="What the current Makoti Traders application stores and shares, based on its observable implementation."><meta name="twitter:image" content="https://makotitraders.vercel.app/makoti-logo.jpg">
+  <link rel="stylesheet" href="/about.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://makotitraders.vercel.app/privacy/#webpage","url":"https://makotitraders.vercel.app/privacy/","name":"Privacy Information | Makoti Traders","about":{"@type":"Organization","@id":"https://makotitraders.vercel.app/#organization","name":"Makoti Traders","url":"https://makotitraders.vercel.app/"},"author":{"@type":"Person","@id":"https://makotitraders.vercel.app/about/owner/#person","name":"Yassin","url":"https://makotitraders.vercel.app/about/owner/"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Makoti Traders home"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-name">MAKOTI <strong>TRADERS</strong></span></a>
+    <nav class="site-nav" aria-label="Information"><a href="/about/">About</a><a href="/privacy/" aria-current="page">Privacy</a></nav>
+  </header>
+  <main>
+    <p class="eyebrow">Privacy information</p>
+    <h1>What the current app does with data.</h1>
+    <p class="lede">This notice summarizes data flows visible in the current Makoti Traders application code. It is not a complete account of third-party tag configuration, legal retention requirements, or provider-side processing.</p>
+    <p class="updated">Implementation review: November 2026</p>
+    <div class="byline"><span class="byline-mark" aria-hidden="true">Y</span><span>Prepared by <a href="/about/owner/">Yassin, owner</a></span></div>
+
+    <div class="content">
+      <section>
+        <h2>Deriv sign-in and account data</h2>
+        <p>Sign-in is initiated through Deriv OAuth. The application requests the <code>trade</code> scope in its current OAuth callback flow and then uses the returned access token to obtain Deriv account information. Deriv processes sign-in credentials and API activity under its own terms and privacy practices.</p>
+        <p>The app uses browser storage for session and authentication state, including account identifiers and account lists, and stores local preferences and workspace-related state. OAuth/session tokens are handled by the Deriv authentication integration. Browser storage remains on the device until removed by the app or cleared through browser settings; exact retention of each item may vary.</p>
+      </section>
+      <section>
+        <h2>Google Tag Manager and trading activity events</h2>
+        <p>The site source loads Google Tag Manager container <code>GTM-KV9538TF</code>, and the app code also loads container <code>GTM-NF7884S</code> after initialization. When an automated bot run starts, the app pushes an event to the Tag Manager data layer that includes an account-based run identifier and run statistics such as number of runs, total stake, total payout, wins, losses, and total profit. The repository does not contain the full configuration of either Tag Manager container, so it does not establish which downstream tags, recipients, or retention periods are configured.</p>
+      </section>
+      <section>
+        <h2>LiveChat and campaign information</h2>
+        <p>The application loads LiveChat when the client store is ready and the chat feature is enabled. Its integration sets session values for login status, account login ID, currency, residence, and UTM source/medium/campaign values read from a browser cookie. The current app supplies blank name and email values to this integration. Messages a visitor chooses to send in chat are handled by LiveChat.</p>
+      </section>
+      <section>
+        <h2>Cookies and browser storage</h2>
+        <p>The code reads an <code>utm_data</code> cookie for marketing-source information used by LiveChat. The app also uses browser local storage and session storage for authentication/session state, account selection, preferences, and app workflow state. Third-party scripts may use their own storage or cookies according to their configuration; this repository does not provide a complete cookie inventory or consent-management configuration.</p>
+        <p>Logging out clears authentication-related values handled by the app. Clearing Makoti Traders site data in your browser removes locally stored app data, but may also remove saved preferences or workspace state. Provider-side records are not removed by clearing browser storage.</p>
+      </section>
+      <section>
+        <h2>Retention, requests, and contact</h2>
+        <p>The current source does not specify a complete retention schedule, a process for submitting privacy-rights requests, or a separate privacy contact email. For questions, the public contact details currently shown by the site are <a href="tel:+254799476880">+254 799 476 880</a> and the <a href="https://whatsapp.com/channel/0029VbBmfLc3LdQbqcezuz0d" target="_blank" rel="noopener noreferrer">Makoti Traders WhatsApp channel</a>.</p>
+      </section>
+      <section>
+        <h2>Important scope note</h2>
+        <p>This page records observable application behavior; it is not legal advice or a representation that all statutory disclosure requirements have been met. The owner should verify the legal controller/entity, jurisdiction, provider agreements, cookie controls, retention periods, and rights-request process before relying on it as a complete privacy policy.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><span>© <span id="year">2026</span> Makoti Traders</span><span class="footer-spacer"></span><a href="/about/">About</a><a href="/about/owner/">Owner profile</a><a href="/privacy/">Privacy information</a><a href="/">Home</a></footer>
+  <script>document.getElementById('year').textContent=String(new Date().getFullYear());</script>
+</body>
+</html>
