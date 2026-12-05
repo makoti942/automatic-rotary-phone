@@ -363,8 +363,8 @@ class DBot {
             }
             function BinaryBotPrivateTickAnalysis() {
                 var currentTickTime = Bot.getLastTick(true);
-                while (currentTickTime === 'MarketIsClosed') {
-                    sleep(5);
+                while (!currentTickTime || currentTickTime === 'MarketIsClosed' || currentTickTime.epoch == null) {
+                    sleep(currentTickTime === 'MarketIsClosed' ? 5 : 1);
                     currentTickTime = Bot.getLastTick(true);
                 }
                 currentTickTime = currentTickTime.epoch;
