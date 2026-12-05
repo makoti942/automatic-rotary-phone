@@ -549,6 +549,11 @@
     &__relation-grid > span, &__relation-grid > b { min-height: 2.35rem; padding: 0.2rem; }
     &__relation-grid > span:nth-child(-n + 11) { position: sticky; top: 0; z-index: 2; font-size: 0.7rem; }
     &__relation-grid .row-digit { position: sticky; left: 0; z-index: 1; background: var(--general-main-1, #fff); }
+    &__least-summary { display: flex; flex: 0 0 auto; align-items: center; gap: 0.6rem; padding: 0.45rem 0.65rem; border-radius: 0.55rem; background: #f2efff; font-size: 0.82rem; }
+    &__least-summary strong { color: #5543c3; white-space: nowrap; }
+    &__least-summary span { color: var(--text-prominent, #252930); }
+    &__relation-grid .least-row-label { color: #5543c3; font-size: 0.72rem; }
+    &__relation-grid .least-cell { color: #5543c3; background: #f7f5ff; font-size: 0.68rem; font-weight: 700; text-align: center; }
 
     @media (max-width: 680px) {
         gap: 0.3rem;
@@ -583,6 +588,8 @@
         &__metric b { white-space: normal; font-size: 0.68rem; }
         &__metric small, &__metric small:last-child { font-size: 0.58rem; }
         &__footnote { font-size: 0.68rem; }
+        &__least-summary { align-items: flex-start; flex-direction: column; gap: 0.1rem; font-size: 0.7rem; }
+        &__relation-grid .least-cell { font-size: 0.62rem; }
     }
 }
 
