@@ -1,14 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { onNewSystemMessage } from '@/auth/NewDerivAuth';
 import { ALL_SYMBOLS, SYMBOL_LABELS } from '@/components/makoti-widget/makoti-ws';
+import Estimator from './estimator';
 import './analysis.scss';
 
-type Market = 'even_odd' | 'rise_fall' | 'over_under';
+type Market = 'even_odd' | 'rise_fall' | 'over_under' | 'estimator';
 
 const MARKETS: { value: Market; label: string }[] = [
     { value: 'even_odd', label: 'Even / Odd' },
     { value: 'rise_fall', label: 'Rise / Fall' },
     { value: 'over_under', label: 'Over / Under' },
+    { value: 'estimator', label: 'Estimator' },
 ];
 
 interface Tick {
@@ -425,16 +427,18 @@ const Analysis = () => {
                     </select>
                 </div>
                 <div className='analysis__field'>
-                    <label htmlFor='an-count'>Ticks to analyse</label>
-                    <input
-                        id='an-count'
-                        type='number'
-                        min={20}
-                        max={5000}
-                        step={10}
-                        value={tickCount}
-                        onChange={e => setTickCount(Math.max(20, Math.min(5000, Number(e.target.value) || 100)))}
-                    />
+                    <label htmlFor='an-count'>{market === 'estimator' ? 'Estimator window' : 'Ticks to analyse'}</label>
+                    {market === 'estimator' ? <input id='an-count' value='50 live ticks' readOnly /> : (
+                        <input
+                            id='an-count'
+                            type='number'
+                            min={20}
+                            max={5000}
+                            step={10}
+                            value={tickCount}
+                            onChange={e => setTickCount(Math.max(20, Math.min(5000, Number(e.target.value) || 100)))}
+                        />
+                    )}
                 </div>
                 {market === 'over_under' && (
                     <div className='analysis__field'>
@@ -459,7 +463,7 @@ const Analysis = () => {
                 </div>
             </div>
 
-            <div className='analysis__body'>
+            {market === 'estimator' ? <Estimator symbol={symbol} ticks={ticks} onRefresh={load} onSelectSymbol={setSymbol} /> : <div className='analysis__body'>
                 <section className={`analysis__card analysis__histogram has-market-${market.replace('_', '-')}`}>
                     <header className='analysis__card-head'>
                         <div>
@@ -530,7 +534,7 @@ const Analysis = () => {
                         </div>
                     )}
                 </section>
-            </div>
+            </div>}
         </div>
     );
 };
