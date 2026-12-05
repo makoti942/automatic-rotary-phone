@@ -454,3 +454,141 @@
 @keyframes estimator-enter { from { opacity: 0; transform: translateY(0.6rem); } to { opacity: 1; transform: translateY(0); } }
 @keyframes estimator-row-in { from { opacity: 0.6; transform: translateX(-0.25rem); } to { opacity: 1; transform: translateX(0); } }
 @keyframes estimator-pop { from { opacity: 0.4; transform: scale(0.65); } to { opacity: 1; transform: scale(1); } }
+
+
+/* Estimator is a compact app view: navigation changes panels instead of creating a long page. */
+.analysis:has(.estimator) {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0.7rem;
+    gap: 0.6rem;
+}
+
+.analysis:has(.estimator) .analysis__controls {
+    gap: 0.7rem;
+    padding: 0.65rem 0.85rem;
+    border-left-width: 0.35rem;
+    border-radius: 0.75rem;
+}
+
+.analysis:has(.estimator) .analysis__field { gap: 0.15rem; }
+.analysis:has(.estimator) .analysis__field label { font-size: 0.95rem; }
+.analysis:has(.estimator) .analysis__field select,
+.analysis:has(.estimator) .analysis__field input { padding: 0.35rem 0.55rem; font-size: 1.15rem; }
+.analysis:has(.estimator) .analysis__field select { max-width: 18rem; }
+.analysis:has(.estimator) .analysis__field input { width: 9.4rem; }
+
+.estimator {
+    height: 100%;
+    overflow: hidden;
+    gap: 0.45rem;
+    padding: 0.1rem 0.2rem 0.3rem;
+    &__topline { min-height: 3.3rem; flex: 0 0 auto; }
+    &__title { min-width: 0; }
+    &__eyebrow { font-size: 0.8rem; }
+    h2 { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 0.1rem; font-size: 1.65rem; }
+    h2 span { font-size: 1.15rem; }
+    &__top-actions { display: flex; align-items: center; gap: 0.55rem; }
+    &__connection { padding: 0.35rem 0.6rem; font-size: 0.9rem; white-space: nowrap; }
+    &__refresh { border: 0; border-radius: 0.55rem; padding: 0.45rem 0.7rem; background: #5e49dd; color: white; font-size: 0.95rem; cursor: pointer; white-space: nowrap; }
+    &__summary-grid { flex: 0 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+    &__summary { min-height: 4.9rem; padding: 0.5rem 0.75rem; gap: 0.1rem; border-radius: 0.7rem; }
+    &__summary > span, &__summary > small { font-size: 0.85rem; }
+    &__summary > strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.2rem; }
+    &__summary strong small { font-size: 0.8rem; }
+    &__views { display: flex; flex: 0 0 auto; gap: 0.35rem; min-height: 2.8rem; }
+    &__views button { flex: 1; min-width: 0; border: 1px solid var(--border-normal, #e5e8eb); border-radius: 0.55rem; padding: 0.4rem 0.55rem; background: var(--general-main-1, #fff); color: var(--text-less-prominent, #7e828b); font-size: 0.95rem; cursor: pointer; }
+    &__views button.is-active { border-color: #6650dc; background: #efedff; color: #4d3cc1; font-weight: 700; }
+    &__view { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+    &__overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; height: 100%; }
+    &__panel { display: flex; min-height: 0; flex-direction: column; gap: 0.45rem; overflow: hidden; padding: 0.75rem; border-radius: 0.75rem; }
+    &__panel-head { flex: 0 0 auto; align-items: center; margin: 0; }
+    &__panel-head h3 { font-size: 1.15rem; }
+    &__panel-head p { margin-top: 0.15rem; font-size: 0.9rem; }
+    &__group-bars { flex: 0 0 auto; gap: 0.45rem; margin-top: 0.15rem; }
+    &__group-card { padding: 0.65rem; border-radius: 0.65rem; }
+    &__group-card > div:first-child { margin-bottom: 0.35rem; }
+    &__group-card > div:first-child b { font-size: 1.25rem; }
+    &__group-card small, &__group-card > span { margin-top: 0.35rem; font-size: 0.82rem; }
+    &__anim-title { flex: 0 0 auto; margin: 0.25rem 0 0; font-size: 0.9rem; }
+    &__flow { align-content: flex-start; gap: 0.35rem; overflow: hidden; }
+    &__flow i { width: 2rem; height: 2rem; font-size: 0.85rem; }
+    &__matcher-controls { flex: 0 0 auto; gap: 0.5rem; }
+    &__matcher-controls label { font-size: 0.85rem; }
+    &__matcher-controls select, &__matcher-controls input { max-width: 10rem; padding: 0.35rem 0.55rem; font-size: 1rem; }
+    &__recommendation { align-items: center; margin: 0; padding: 0.65rem; gap: 0.4rem; font-size: 0.9rem; }
+    &__recommendation button { padding: 0.4rem 0.55rem; font-size: 0.85rem; }
+    &__note, &__footnote { color: var(--text-less-prominent, #7e828b); font-size: 0.8rem; line-height: 1.25; }
+    &__footnote { flex: 0 0 auto; text-align: right; }
+    &__digits-panel { height: 100%; }
+    &__digit-list { min-height: 0; flex: 1; justify-content: space-evenly; }
+    &__digit-row { grid-template-columns: 2.2rem minmax(8rem, 1fr) 4.5rem 6.5rem 5rem; gap: 0.45rem; padding: 0.25rem 0.1rem; }
+    &__digit { width: 1.9rem; height: 1.9rem; border-radius: 0.5rem; font-size: 1rem; }
+    &__digit-line { gap: 0.35rem; font-size: 0.85rem; }
+    &__digit-line strong { font-size: 1rem; }
+    &__digit-line span { font-size: 0.78rem; }
+    &__digit-line em { font-size: 0.8rem; }
+    &__track { height: 0.38rem; }
+    &__metric { gap: 0.05rem; }
+    &__metric small, &__metric small:last-child { font-size: 0.7rem; }
+    &__metric b { font-size: 0.8rem; }
+    &__legend { flex: 0 0 auto; padding-top: 0.25rem; font-size: 0.78rem; }
+    &__group-config { gap: 0.45rem; padding: 0.6rem; }
+    &__group-config label { margin-bottom: 0.3rem; font-size: 0.85rem; }
+    &__digit-picks { gap: 0.3rem; }
+    &__digit-picks button { width: 2.2rem; height: 2.2rem; border-radius: 0.5rem; font-size: 0.9rem; }
+    &__group-row { font-size: 0.85rem; }
+    &__market-table { min-height: 0; flex: 1; overflow: auto; }
+    &__market-head, &__market-row { grid-template-columns: minmax(9rem, 1.3fr) repeat(4, minmax(4rem, 0.7fr)); min-width: 32rem; gap: 0.3rem; padding: 0.4rem 0.55rem; }
+    &__market-head { position: sticky; top: 0; z-index: 1; font-size: 0.8rem; }
+    &__market-row { width: 100%; border: 0; border-top: 1px solid var(--border-normal, #edf0f2); background: transparent; color: var(--text-prominent, #222); text-align: start; font-size: 0.83rem; cursor: pointer; }
+    &__market-row.is-active { background: #f1efff; }
+    &__relation { height: 100%; }
+    &__relation-scroll { min-height: 0; flex: 1; overflow: auto; }
+    &__relation-grid { grid-template-columns: 2.5rem repeat(10, minmax(4.4rem, 1fr)); min-width: 47rem; font-size: 0.8rem; }
+    &__relation-grid > span, &__relation-grid > b { min-height: 2.35rem; padding: 0.2rem; }
+    &__relation-grid > span:nth-child(-n + 11) { position: sticky; top: 0; z-index: 2; font-size: 0.7rem; }
+    &__relation-grid .row-digit { position: sticky; left: 0; z-index: 1; background: var(--general-main-1, #fff); }
+
+    @media (max-width: 680px) {
+        gap: 0.3rem;
+        padding: 0.25rem;
+        &__topline { min-height: 2.8rem; }
+        h2 { font-size: 1.35rem; }
+        h2 span { font-size: 0.95rem; }
+        &__topline, &__panel-head { flex-direction: row; align-items: center; }
+        &__top-actions { gap: 0.25rem; }
+        &__connection { max-width: 11rem; overflow: hidden; text-overflow: ellipsis; font-size: 0.72rem; }
+        &__refresh { padding: 0.4rem; font-size: 0.75rem; }
+        &__summary-grid { gap: 0.25rem; }
+        &__summary { min-height: 4.1rem; padding: 0.35rem; }
+        &__summary > span, &__summary > small { font-size: 0.68rem; }
+        &__summary > strong { font-size: 0.95rem; }
+        &__views { gap: 0.2rem; min-height: 2.45rem; }
+        &__views button { padding: 0.3rem 0.1rem; font-size: 0.76rem; }
+        &__overview { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.3rem; }
+        &__panel { padding: 0.45rem; gap: 0.3rem; }
+        &__panel-head h3 { font-size: 0.93rem; }
+        &__panel-head p { font-size: 0.72rem; }
+        &__group-bars { grid-template-columns: 1fr; }
+        &__group-card { padding: 0.4rem; }
+        &__group-card > div:first-child b { font-size: 1rem; }
+        &__group-card small { font-size: 0.7rem; }
+        &__matcher-controls { flex-wrap: wrap; }
+        &__matcher-controls label { font-size: 0.72rem; }
+        &__matcher-controls select, &__matcher-controls input { max-width: 7.2rem; padding: 0.25rem; font-size: 0.85rem; }
+        &__recommendation { flex-direction: column; align-items: flex-start; font-size: 0.76rem; }
+        &__digit-row { grid-template-columns: 1.8rem minmax(5rem, 1fr) 3.2rem 4.8rem 3.8rem; gap: 0.2rem; }
+        &__digit-line { flex-wrap: wrap; }
+        &__metric b { white-space: normal; font-size: 0.68rem; }
+        &__metric small, &__metric small:last-child { font-size: 0.58rem; }
+        &__footnote { font-size: 0.68rem; }
+    }
+}
+
+@media (max-height: 650px) {
+    .estimator__summary { min-height: 3.8rem; }
+    .estimator__digit-row { padding-block: 0.1rem; }
+    .estimator__panel { padding: 0.5rem; }
+    .estimator__footnote { display: none; }
+}

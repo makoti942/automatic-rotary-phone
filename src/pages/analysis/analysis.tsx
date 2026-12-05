@@ -453,17 +453,17 @@ const Analysis = () => {
                     </div>
                 )}
                 <div className='analysis__actions'>
-                    <button type='button' className='analysis__refresh' onClick={load}>
-                        Refresh
-                    </button>
-                    <div className={`analysis__status ${live ? 'is-ok' : 'is-wait'}`}>
-                        <span className='analysis__dot' />
-                        <span className='analysis__status-text'>{live ? `Live — ${symbolLabel}` : status}</span>
-                    </div>
+                    {market !== 'estimator' && <>
+                        <button type='button' className='analysis__refresh' onClick={load}>Refresh</button>
+                        <div className={`analysis__status ${live ? 'is-ok' : 'is-wait'}`}>
+                            <span className='analysis__dot' />
+                            <span className='analysis__status-text'>{live ? `Live — ${symbolLabel}` : status}</span>
+                        </div>
+                    </>}
                 </div>
             </div>
 
-            {market === 'estimator' ? <Estimator symbol={symbol} ticks={ticks} onRefresh={load} onSelectSymbol={setSymbol} /> : <div className='analysis__body'>
+            {market === 'estimator' ? <Estimator symbol={symbol} ticks={ticks} onSelectSymbol={setSymbol} /> : <div className='analysis__body'>
                 <section className={`analysis__card analysis__histogram has-market-${market.replace('_', '-')}`}>
                     <header className='analysis__card-head'>
                         <div>
