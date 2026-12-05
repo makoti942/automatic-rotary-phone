@@ -106,7 +106,12 @@ const Estimator = ({ symbol, ticks, onSelectSymbol }: { symbol: string; ticks: T
             if (data?.msg_type === 'history' && requestSymbols.has(requestId)) {
                 const sym = requestSymbols.get(requestId)!;
                 requestSymbols.delete(requestId);
-                if (streamSymbols.get(requestId) === sym && data.subscription?.id) subscriptions.add(data.subscription.id);
+                // The live subscription also answers with a one-tick history.
+                // Capture its id, but never let that snapshot replace the 50-tick seed.
+                if (streamSymbols.has(requestId)) {
+                    if (data.subscription?.id) subscriptions.add(data.subscription.id);
+                    return;
+                }
                 const prices = data.history?.prices;
                 const times = data.history?.times;
                 if (!Array.isArray(prices)) return;
@@ -177,7 +182,7 @@ const Estimator = ({ symbol, ticks, onSelectSymbol }: { symbol: string; ticks: T
         ALL_SYMBOLS.map(sym => [sym, getMetrics(allTicks[sym] || [], sym)])
     ) as Record<string, ReturnType<typeof getMetrics>>, [allTicks]);
     // The selected volatility is the sole source for all digit and group cards.
-    const selectedTicks = allTicks[symbol] || ticks;
+    const selectedTicks = (allTicks[symbol]?.length ? allTicks[symbol] : ticks).slice(-WINDOW);
     const metrics = allTicks[symbol]?.length ? metricsBySymbol[symbol] : getMetrics(ticks, symbol);
     const complement = Array.from({ length: 10 }, (_, i) => i).filter(d => !groupA.includes(d));
     const groupSummary = (source: typeof metrics) => {
