@@ -1091,15 +1091,15 @@
     }
 }
 
-// Analysis owns its compact panel height so the Estimator's inner views remain reachable.
-#id-analysis {
+// Constrain only the Estimator state; other Analysis markets need their natural layout.
+#id-analysis:has(.analysis--estimator) {
     height: var(--tab-content-height, calc(100vh - 16.6rem));
     min-height: 0;
     overflow: hidden;
 }
 
 @include mobile-or-tablet-screen {
-    #id-analysis {
+    #id-analysis:has(.analysis--estimator) {
         height: var(--tab-content-height-mobile, calc(100dvh - 11.4rem));
         min-height: 0;
         max-height: var(--tab-content-height-mobile, calc(100dvh - 11.4rem));

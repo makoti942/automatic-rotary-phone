@@ -404,7 +404,7 @@ const Analysis = () => {
     const symbolLabel = SYMBOL_LABELS[symbol] || symbol;
 
     return (
-        <div className='analysis'>
+        <div className={`analysis${market === 'estimator' ? ' analysis--estimator' : ''}`}>
             <div className={`analysis__controls has-market-${cfgRef.current.market.replace('_', '-')} `}>
                 <div className='analysis__field'>
                     <label htmlFor='an-symbol'>Volatility</label>
